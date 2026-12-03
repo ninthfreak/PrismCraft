@@ -1,11 +1,11 @@
 extends SceneTree
 
 # Prints a hash of every shape's pure geometry — cell type and orientation, with
-# colour deliberately excluded.
+# color deliberately excluded.
 #
 #   godot --headless --script res://tools/shape_fingerprint.gd
 #
-# Stripping colour out of the shape builders touches the same lines that place
+# Stripping color out of the shape builders touches the same lines that place
 # the cells, so "the shape still exports and still passes validation" is not
 # evidence the geometry survived: a builder that quietly places a different cell
 # produces a different-but-consistent model, and the volume check would agree

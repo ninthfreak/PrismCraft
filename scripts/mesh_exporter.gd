@@ -466,7 +466,7 @@ static func _emit_merged_prism(o: Vector3, s: float, orientation: int, run: int,
 
 		# A leg has an axis-aligned normal and an entry in leg_vis; the
 		# hypotenuse's normal is diagonal, faces no single cell, and so is never
-		# occluded by a face neighbour.
+		# occluded by a face neighbor.
 		var key := Vector3i(int(round(side_normal.x)), int(round(side_normal.y)), int(round(side_normal.z)))
 		if not leg_vis.has(key):
 			faces.append([side_normal, [a, b, p_far[j], p_far[i]]])

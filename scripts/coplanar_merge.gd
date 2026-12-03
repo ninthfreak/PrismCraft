@@ -5,7 +5,7 @@ class_name CoplanarMerge
 # Why this exists: the greedy mesher works per axis-aligned slice, so it can
 # never merge a face that is not axis-aligned. _emit_prisms() emits every prism
 # cell's hypotenuse separately, which leaves a 32-cell ramp slope at ~32 quads
-# no matter what colour it is. Every one of those quads lies in a single plane,
+# no matter what color it is. Every one of those quads lies in a single plane,
 # so a pass that groups by plane and merges within it collapses the whole slope
 # to one quad.
 #

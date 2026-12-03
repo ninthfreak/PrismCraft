@@ -7,11 +7,11 @@ PrismCraft is a shape tool, not a texture tool. A model is pure geometry —
 solid cells and 45° prism cells on a 32³ grid — and the exported mesh carries
 positions and flat normals and nothing else. Texturing is the consumer's job:
 it computes UVs in-shader from world position, so anything the file might say
-about colour or materials would be discarded.
+about color or materials would be discarded.
 
 ## Requirements
 
-- Godot 4.3+
+- Godot 4.7
 
 ## Getting started
 
@@ -28,10 +28,10 @@ bytes it is about to write and **refuses to write a file that fails**, naming
 the rule that broke — a silently non-compliant export is the failure this
 version exists to remove.
 
-- Unit cell: `x, z ∈ [-0.5, 0.5]`, `y ∈ [0, 1]`, origin bottom-centre, Y-up
+- Unit cell: `x, z ∈ [-0.5, 0.5]`, `y ∈ [0, 1]`, origin bottom-center, Y-up
 - One mesh, one primitive, one node, no transform, no skin, no animation
 - Indexed triangles, **flat per-face normals**, wound to agree with the normal
-- No UVs, no vertex colours, no materials, no embedded images
+- No UVs, no vertex colors, no materials, no embedded images
 - At most 500 triangles
 
 Flat normals are load-bearing rather than stylistic: the consumer picks a
@@ -82,7 +82,7 @@ Current triangle counts, all inside the 500 budget:
 Hold **Shift** with Line to lock to an axis, with Rectangle to force a square, or
 with Oval to force a circle. **Right-click** the Rect or Oval tool button to
 toggle **Center-out** mode ("(C)" on the button): the first click sets the
-centre and dragging defines the extent outward.
+center and dragging defines the extent outward.
 
 ## Controls
 
@@ -117,10 +117,10 @@ underscores internally and the conversion happens at export.
 Three passes, in order, take a solid cube from 12,288 triangles to 12:
 
 1. **Greedy meshing** merges adjacent coplanar faces per axis-aligned slice.
-   With no per-voxel colour to split them, a cube collapses to 6 quads.
+   With no per-voxel color to split them, a cube collapses to 6 quads.
 2. **Hidden-face culling** drops prism faces buried against solid material. A
    prism covers exactly two of its cell's six faces — its legs — so only a leg
-   can hide a neighbour or be hidden. Roughly half of every prism shape's
+   can hide a neighbor or be hidden. Roughly half of every prism shape's
    triangles were interior surfaces before this.
 3. **Coplanar merge** fuses faces the greedy pass cannot reach, because it works
    one axis-aligned slice at a time and a prism's hypotenuse is never in one. A
@@ -147,7 +147,7 @@ integrates to the volume it bounds, two coincident interior faces cancel, and a
 genuinely missing face does not. The voxel grid supplies the expected answer
 independently.
 
-`shape_fingerprint` hashes cell type and orientation with colour excluded. It
+`shape_fingerprint` hashes cell type and orientation with color excluded. It
 exists because passing validation is not evidence that geometry survived a
 refactor: a builder that quietly places different cells produces a
 different-but-consistent model, and every other check would agree with it.

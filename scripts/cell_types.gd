@@ -8,7 +8,7 @@ enum Type {
 
 # Cell format: [type, orientation].
 #
-# A cell is geometry and nothing else. There is no colour, no per-face data and
+# A cell is geometry and nothing else. There is no color, no per-face data and
 # no alpha: the exported mesh carries positions and flat normals, and the
 # consumer textures from world position in-shader. Orientation is meaningful
 # only for PRISM (12 values: 3 axes x 4 corners); SOLID and EMPTY carry 0.
@@ -37,7 +37,7 @@ static func octagon_chamfer(footprint: int) -> int:
 #
 # A prism covers exactly two of its cell's six faces. The two caps it covers
 # only halfway (a triangle), and the two "open" sides not at all, since the
-# hypotenuse cuts across them. Only a leg can hide a neighbour's face, and only
+# hypotenuse cuts across them. Only a leg can hide a neighbor's face, and only
 # a leg can itself be hidden.
 static func prism_covers_face(orientation: int, n: Vector3i) -> bool:
 	var axis := orientation / 4
