@@ -11,7 +11,7 @@ about colour or materials would be discarded.
 
 ## Requirements
 
-- Godot 4.3+
+- Godot 4.7
 
 ## Getting started
 
