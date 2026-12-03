@@ -106,9 +106,12 @@ static func _write_glb(path: String, faces: Array, strict := true) -> int:
 			"attributes": {"POSITION": 0, "NORMAL": 1},
 			"indices": 2, "mode": 4}]}],
 		"buffers": [{"byteLength": bin.size()}],
+		# The two vertex views declare byteStride (12: one packed float VEC3); glTF
+		# allows leaving it out, but Godot's importer warns when it is missing.
+		# The index view must not carry one: glTF forbids byteStride there.
 		"bufferViews": [
-			{"buffer": 0, "byteOffset": pos_off, "byteLength": pos_bytes.size(), "target": 34962},
-			{"buffer": 0, "byteOffset": norm_off, "byteLength": norm_bytes.size(), "target": 34962},
+			{"buffer": 0, "byteOffset": pos_off, "byteLength": pos_bytes.size(), "byteStride": 12, "target": 34962},
+			{"buffer": 0, "byteOffset": norm_off, "byteLength": norm_bytes.size(), "byteStride": 12, "target": 34962},
 			{"buffer": 0, "byteOffset": idx_off, "byteLength": idx_bytes.size(), "target": 34963}],
 		"accessors": [
 			{"bufferView": 0, "componentType": 5126, "count": nverts, "type": "VEC3",
