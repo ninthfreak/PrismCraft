@@ -1036,9 +1036,9 @@ func _erase_with_mirror(pos: Vector3i) -> void:
 		if _in_bounds(mxz):
 			cells[mxz.x][mxz.y][mxz.z] = CellTypes.empty_cell()
 
-# Surface bucket: flood the connected run of same-coloured faces that share the
+# Surface bucket: flood the connected run of same-colored faces that share the
 # clicked face's orientation, staying on that plane. Only exposed faces fill,
-# and the colour is read from the clicked face (prism-aware), not the top.
+# and the color is read from the clicked face (prism-aware), not the top.
 func _plane_axes(normal: Vector3i) -> Array:
 	if absi(normal.x) == 1:
 		return [Vector3i(0, 1, 0), Vector3i(0, 0, 1)]

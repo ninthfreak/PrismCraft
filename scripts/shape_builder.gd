@@ -369,7 +369,7 @@ static func _build_pipe_quarter(gx: int, gy: int, gz: int) -> Array:
 # ─── CUBE ────────────────────────────────────────────────────────────────────
 # Every cell solid. The old importer had three cube layouts (uniform, capped,
 # net); they differed only in how an atlas was unwrapped onto the faces, never
-# in geometry, so without colour they are one shape.
+# in geometry, so without color they are one shape.
 static func _build_cube(gx: int, gy: int, gz: int) -> Array:
 	var cells := _new_cells(gx, gy, gz)
 	for x in range(gx):

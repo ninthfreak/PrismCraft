@@ -43,6 +43,6 @@ func _initialize() -> void:
 
 
 # ShapeBuilder names shapes with underscores; the consumer expects hyphens.
-# Normalising here keeps the conversion in exactly one place.
+# Normalizing here keeps the conversion in exactly one place.
 func _export_name(layout: String) -> String:
 	return layout.replace("_", "-")

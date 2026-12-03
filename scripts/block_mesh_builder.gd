@@ -1,6 +1,6 @@
 class_name BlockMeshBuilder
 
-# Viewport-only display colour. Models carry no colour of their own; this exists
+# Viewport-only display color. Models carry no color of their own; this exists
 # purely so the editor is not black-on-black, and it never reaches the exporter.
 const DISPLAY := Color(0.62, 0.64, 0.68)
 
