@@ -25,6 +25,8 @@ Texture import, atlases and the Texture Editor were removed on purpose; do not b
 - Shape ids use underscores in the builders (`slab_quarter`, `stairs_4`) and are converted to hyphens
   at export (`slab-quarter.glb`, `stairs-4.glb`). The exported name is the game's lookup key, so
   renaming a shape renames a file the game asks for: that is a contract change, not a rename.
+- **`stairs-2` and `opening` were retired on purpose**, because they did not work well. Do not bring
+  them back. If the game mentions either one, the game is out of date, not this library.
 - The rules live in one place, `scripts/glb_validator.gd`, shared by the exporter and the CLI so the
   two can never disagree. The exporter checks the bytes it is about to write and refuses to write a
   file that fails, naming the rule that broke. Keep it that way: a silently non-compliant export is
